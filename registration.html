@@ -6,7 +6,7 @@
     <title>Registration - IEEE Conference</title>
     <style>
         /* General Styles */
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
@@ -162,23 +162,6 @@
             text-decoration: underline;
         }
 
-        /* Buttons */
-        .button {
-            display: inline-block;
-            padding: 12px 24px;
-            background-color: #ffcc00;
-            color: black;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 5px;
-            margin: 20px 0;
-            transition: background-color 0.3s;
-        }
-
-        .button:hover {
-            background-color: #e6b800;
-        }
-
         /* Registration Table */
         table {
             width: 100%;
@@ -220,90 +203,203 @@
             width: 100%;
         }
 
-        /* Payment Buttons */
-        .payment-btn {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin: 50px 0;
-        }
-
-        .payment-btn form {
-            margin: 0;
-            text-align: center;
-        }
-
-        /* Payment Account Details */
-        .payment-details {
-            margin-top: 40px;
-            padding: 25px;
+        /* Embedded Registration & Payment Form Card */
+        .payment-form-card {
+            margin: 32px 0;
             background: #ffffff;
+            border: 1px solid #d5e2f0;
             border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 12px rgba(0, 40, 85, 0.08);
+            overflow: hidden;
         }
 
-        .payment-details h3 {
-            text-align: center;
-            color: #002855;
-            font-size: 24px;
-            margin-bottom: 20px;
-        }
-
-        .payment-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 15px;
-        }
-
-        .payment-table th,
-        .payment-table td {
-            padding: 12px;
-            border: 1px solid #ddd;
-            font-size: 18px;
-        }
-
-        .payment-table th {
+        .payment-form-header {
             background-color: #002855;
-            color: white;
-            width: 40%;
+            color: #ffffff;
+            padding: 18px 24px;
         }
 
-        .ifsc-note {
-            font-size: 17px;
-            color: #b30000;
-            margin: 15px 0;
+        .payment-form-header h4 {
+            margin: 0 0 4px;
+            color: #ffffff;
+            font-size: 21px;
+            font-family: 'Times New Roman', serif;
+            letter-spacing: 0.5px;
+        }
+
+        .payment-form-header p {
+            margin: 0;
+            color: rgb(173, 213, 255);
+            font-size: 15px;
+        }
+
+        .req {
+            color: #ffcc00;
             font-weight: bold;
         }
 
-        .qr-section,
-        .alt-payment {
-            text-align: center;
-            margin: 20px 0;
+        .form-req {
+            color: #b30000;
+            font-weight: bold;
         }
 
-        .qr-section img,
-        .alt-payment img {
-            max-width: 300px;
-            height: auto;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+        .form-panel {
+            padding: 24px;
         }
 
-        .or-separator {
-            text-align: center;
-            font-size: 20px;
+        .form-field {
+            margin-bottom: 18px;
+        }
+
+        .form-field label {
+            display: block;
             font-weight: bold;
             color: #002855;
-            margin: 15px 0;
+            margin-bottom: 6px;
+            font-size: 16px;
         }
 
-        .payment-note,
-        .payment-confirmation {
+        .form-field input,
+        .form-field select {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #b8c8dc;
+            border-radius: 6px;
+            font-size: 16px;
+            color: #333;
+            background-color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus {
+            outline: none;
+            border-color: #0047AB;
+            box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.15);
+        }
+
+        .form-hint {
+            font-size: 14px;
+            color: #555;
+            margin-top: 4px;
+        }
+
+        .form-hidden {
+            display: none;
+        }
+
+        .form-alert {
+            padding: 12px 16px;
+            border-radius: 6px;
+            background-color: #fdecea;
+            border-left: 4px solid #b30000;
+            color: #8f0000;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .btn-navy {
+            background-color: #002855;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.25s ease;
+        }
+
+        .btn-navy:hover {
+            background-color: #0047AB;
+        }
+
+        .summary-box {
+            background-color: #f2f7fc;
+            border: 1px solid #c4d8ee;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 8px 0;
+            border-bottom: 1px dashed #b8cfe8;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .summary-row:last-child {
+            border-bottom: 0;
+            padding-top: 12px;
+            font-size: 19px;
+            color: #002855;
+            font-weight: bold;
+        }
+
+        .razorpay-box {
+            background-color: #fffdf4;
+            border: 2px solid #ffcc00;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .razorpay-box h4 {
+            margin: 0 0 8px;
+            color: #002855;
+            font-size: 20px;
+        }
+
+        .razorpay-box p {
+            margin: 0 0 14px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .payment-badge {
+            display: inline-block;
+            background-color: #002855;
+            color: #ffcc00;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            letter-spacing: 0.4px;
+        }
+
+        .single-payment-card {
+            max-width: 340px;
+            margin: 14px auto 0;
+            padding: 20px 18px;
+            border-radius: 8px;
+            background: #f2f7fc;
+            border: 2px solid #0047AB;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 71, 171, 0.12);
+        }
+
+        .single-payment-card h5 {
+            margin: 6px 0 14px;
+            color: #002855;
             font-size: 18px;
-            margin-top: 15px;
-            line-height: 1.6;
+        }
+
+        .single-payment-card form {
+            margin: 0;
         }
 
         /* Footer */
@@ -321,8 +417,6 @@
         ================================= */
 
         @media (max-width: 768px) {
-
-            /* Header */
             header {
                 flex-wrap: nowrap;
                 justify-content: space-between;
@@ -343,13 +437,11 @@
                 height: 35px;
             }
 
-            /* Hamburger */
             .menu-toggle {
                 display: block;
                 flex-shrink: 0;
             }
 
-            /* Navigation Menu */
             nav {
                 display: none;
                 position: absolute;
@@ -375,7 +467,6 @@
                 font-size: 16px;
             }
 
-            /* Registration */
             .registration {
                 padding: 25px 12px;
             }
@@ -404,45 +495,24 @@
                 font-size: 15px;
             }
 
-            /* Payment Buttons */
-            .payment-btn {
+            .summary-row {
                 flex-direction: column;
-                gap: 15px;
-                margin: 25px 0;
+                gap: 4px;
+                font-size: 15px;
+                text-align: left;
             }
 
-            .payment-btn form {
+            .form-actions button {
                 width: 100%;
-                text-align: center;
             }
 
-            /* Payment Details */
-            .payment-details {
-                padding: 15px;
-            }
-
-            .payment-table th,
-            .payment-table td {
-                font-size: 14px;
-                padding: 8px;
-            }
-
-            .qr-section img,
-            .alt-payment img {
-                max-width: 100%;
-                height: auto;
-            }
-
-            /* Footer */
             footer {
                 padding: 12px;
                 font-size: 13px;
             }
         }
 
-        /* Extra Small Phones */
         @media (max-width: 380px) {
-
             header img {
                 height: 38px;
             }
@@ -459,7 +529,6 @@
                 padding: 12px;
             }
         }
-
     </style>
 </head>
 
@@ -467,7 +536,6 @@
 
     <!-- HEADER -->
     <header>
-
         <a href="https://www.ieee.org/" target="_blank">
             <img src="static/Images/ieee-logo.png" alt="IEEE Logo">
         </a>
@@ -491,298 +559,370 @@
             <a href="venue.html">Venue</a>
             <a href="student-member.html">Student Committee Members</a>
             <a href="pastevents.html">Previous Editions</a>
-             <a href="contact.html">Contact Us</a>
+            <a href="contact.html">Contact Us</a>
         </nav>
 
         <!-- Institution Logos -->
         <div class="header-logos">
-
             <a href="https://www.svkmnmimsgu.ac.in/" target="_blank">
                 <img src="static/Images/SNGU.png" alt="SNGU Logo">
             </a>
-
             <a href="https://www.svkm-iot.ac.in/" target="_blank">
                 <img src="static/Images/svkm-logo.png" alt="SVKM Logo">
             </a>
-
         </div>
-
     </header>
-
 
     <!-- REGISTRATION SECTION -->
     <section class="registration">
         <h2>Registration</h2>
         <p>Secure Your Spot for MISSF 2027</p>
         <p>26<sup>th</sup> - 27<sup>th</sup> February 2027 |
-        SVKM NMIMS Global University (Formarly SVKM’s Institute of Technology), Dhule, Maharashtra, India.</p>
-        <!-- <a href="https://cmt3.research.microsoft.com/MISSF2026/Submission/Index"
-           class="button">
-            Register Now
-        </a> -->
+        SVKM NMIMS Global University (Formerly SVKM’s Institute of Technology), Dhule, Maharashtra, India.</p>
 
         <!-- REGISTRATION DETAILS -->
         <div class="registration-details">
-        <p><H3><strong>Step 1:</strong> Registration Fee Structure and Payment Link</H3>
-         <ol>
+            <h3><strong>Step 1:</strong> Registration Fee Structure and Payment Link</h3>
+
             <!-- REGISTRATION FEE STRUCTURE -->
             <div class="table-wrapper">
-  <table>
-    <tr>
-      <th rowspan="2">Registration Category</th>
-      <th colspan="2">Early Bird</th>
-      <th colspan="2">Regular</th>
-    </tr>
-    <tr>
-      <th>IEEE Member</th>
-      <th>Non-IEEE Member</th>
-      <th>IEEE Member</th>
-      <th>Non-IEEE Member</th>
-    </tr>
-    <tr>
-      <td><strong>Student Member (Author / Participant)</strong></td>
-      <td>₹ 7,500</td>
-      <td>₹ 8,500</td>
-      <td>₹ 9,000</td>
-      <td>₹ 10,000</td>
-    </tr>
-    <tr>
-      <td><strong>Academicians (Author / Participant)</strong></td>
-      <td>₹ 8,000</td>
-      <td>₹ 9,000</td>
-      <td>₹ 9,500</td>
-      <td>₹ 10,500</td>
-    </tr>
-    <tr>
-      <td><strong>Industry Person (Author / Participant)</strong></td>
-      <td>₹ 8,500</td>
-      <td>₹ 9,500</td>
-      <td>₹ 10,000</td>
-      <td>₹ 11,000</td>
-    </tr>
-    <tr>
-      <th colspan="5">International (Authors/Participants) (USD)</th>
-    </tr>
-    <tr>
-      <td><strong>International (Authors/Participants)</strong></td>
-      <td>$ 150</td>
-      <td>$ 200</td>
-      <td>$ 160</td>
-      <td>$ 210</td>
-    </tr>
-  </table>
-</div>
-
-             
-       <!--      
-             <div class="table-wrapper">
                 <table>
                     <tr>
                         <th rowspan="2">Registration Category</th>
+                        <th colspan="2">Early Bird</th>
+                        <th colspan="2">Regular</th>
                     </tr>
                     <tr>
+                        <th>IEEE Member</th>
+                        <th>Non-IEEE Member</th>
                         <th>IEEE Member</th>
                         <th>Non-IEEE Member</th>
                     </tr>
                     <tr>
                         <td><strong>Student Member (Author / Participant)</strong></td>
+                        <td>₹ 7,500</td>
+                        <td>₹ 8,500</td>
                         <td>₹ 9,000</td>
                         <td>₹ 10,000</td>
                     </tr>
                     <tr>
                         <td><strong>Academicians (Author / Participant)</strong></td>
+                        <td>₹ 8,000</td>
+                        <td>₹ 9,000</td>
                         <td>₹ 9,500</td>
                         <td>₹ 10,500</td>
                     </tr>
                     <tr>
                         <td><strong>Industry Person (Author / Participant)</strong></td>
+                        <td>₹ 8,500</td>
+                        <td>₹ 9,500</td>
                         <td>₹ 10,000</td>
                         <td>₹ 11,000</td>
                     </tr>
-
                     <tr>
                         <th colspan="5">International (Authors/Participants) (USD)</th>
                     </tr>
                     <tr>
                         <td><strong>International (Authors/Participants)</strong></td>
+                        <td>$ 150</td>
+                        <td>$ 200</td>
                         <td>$ 160</td>
                         <td>$ 210</td>
                     </tr>
                 </table>
             </div>
-             -->
+
             <p>
                 <strong>Note:</strong><br>
                 Registration fee covers conference kit and e-proceedings.<br>
-                Details on early-bird benefits will be included in your acceptance email, please register before the mentioned deadline to avail them.<br>
-            </p> 
-              
-    <!-- PAYMENT LINK -->
-    <!--        <p>
-                <strong>Payment Link</strong><br>
-                To complete your registration, please proceed with the payment using the following options:<br>
-            </p> 
-           
-        <div class="payment-btn">
-            <form>
-                <h4>For IEEE Members</h4>
-                <script src="https://checkout.razorpay.com/v1/payment-button.js"
-                    data-payment_button_id="pl_U2ktYexFMqI3Oa"
-                    async>
-                </script>
-            </form>
-            <form>
-                <h4>For NON-IEEE Members</h4>
-                <script src="https://checkout.razorpay.com/v1/payment-button.js"
-                    data-payment_button_id="pl_U2lciUxBhWyrG4"
-                    async>
-                </script>
-            </form>
-            <form>
-                <h4>For Foreign Authors</h4>
-                <script src="https://checkout.razorpay.com/v1/payment-button.js"
-                    data-payment_button_id="pl_U2m1GLRDqXidR1"
-                    async>
-                </script>
-            </form>
-        </div>
-         -->  
-        <p><H3><strong>Step 2:</strong> Preparing Camera Ready Paper using IEEE PDFeXpress</H3>
-        <ol>
-            <li><p>Before uploading the final manuscript for PDF express, ensure the following:</p></li>
-            <ul>
-                <li>Add the copyright notice at the bottom of the first page (left aligned) of your source document:<br> 
-                    979-8-3195-5766-7/27/$31.00 ©2027 IEEE</li>
-                <li>Proofread your source document thoroughly to ensure no revision is required.</li>
-            </ul>
+                Details on early-bird benefits will be included in your acceptance email, please register before the mentioned deadline to avail them.
+            </p>
+
+            <h3><strong>Step 2:</strong> Preparing Camera Ready Paper using IEEE PDFeXpress</h3>
+            <ol>
+                <li><p>Before uploading the final manuscript for PDF express, ensure the following:</p></li>
+                <ul>
+                    <li>Add the copyright notice at the bottom of the first page (left aligned) of your source document:<br>
+                        979-8-3195-5766-7/27/$31.00 ©2027 IEEE</li>
+                    <li>Proofread your source document thoroughly to ensure no revision is required.</li>
+                </ul>
                 <li><p>Select the New User to create account at PDFexpress at <a href="https://ieee-pdf-express.org/account/login?ReturnUrl=%2F/"><strong>https://ieee-pdf-express.org/account/signup</strong></a></p></li>
                 <li><p>Enter the following:</p></li>
-            <ul>
-                <li>73856x as the Conference ID</li>
-                <li>Your email address</li>
-                <li>Password</li>
-            </ul> 
-            <li><p>Continue to enter information as prompted.</p></li>
-            <li><p>An Online confirmation will be displayed and an email confirmation will be sent verifying your account setup.</p></li>
-            <li><p>Upload the word file of paper and convert into pdf.</p></li>
-            <li><p>Download the camera-ready pdf file.</p></li>
-            <li>The <strong>TPC of IEEE MISSF 2027</strong> takes extreme care while evaluating the technical and plagiarism content of the paper before acceptance. <strong>Plagiarism is the sole responsibility of authors</strong> if it is found in the camera-ready paper submitted by the authors.</li>
-        </li>              
-        </ol>
-        <h3><strong>Step 3:</strong> Online IEEE eCopyright Transfer</h3>
-             <p>
+                <ul>
+                    <li>73856x as the Conference ID</li>
+                    <li>Your email address</li>
+                    <li>Password</li>
+                </ul>
+                <li><p>Continue to enter information as prompted.</p></li>
+                <li><p>An Online confirmation will be displayed and an email confirmation will be sent verifying your account setup.</p></li>
+                <li><p>Upload the word file of paper and convert into pdf.</p></li>
+                <li><p>Download the camera-ready pdf file.</p></li>
+                <li>The <strong>TPC of IEEE MISSF 2027</strong> takes extreme care while evaluating the technical and plagiarism content of the paper before acceptance. <strong>Plagiarism is the sole responsibility of authors</strong> if it is found in the camera-ready paper submitted by the authors.</li>
+            </ol>
+
+            <h3><strong>Step 3:</strong> Online IEEE eCopyright Transfer</h3>
+            <p>
                 We would like to inform you that no manuscript can be published unless the copyright is transferred to IEEE.<br>
-                 Therefore, follow the below steps to complete the copyright transfer.<br>
-            </p> 
-        <ol>
-            <li>Login to your CMT account.</li>
-            <li>Select the Conference (MISSF2027).</li>
-            <li>Go to Author Console.</li>
-            <li>Go to Submission, then click on Submit IEEE Copyright Form option on the author console.</li>
-            <li>Click on the Copyright Form Link provided on the CMT screen (Click here to redirect to the IEEE Copyright Web Site).</li>
-            <li>Fill out all required details and ensure that all authors’ names are added.</li>
-            <li>The names must be in the same sequence as submitted originally.</li>
-            <li>After completing the form, download the signed copyright form.</li>
-            <li>Upload the Copyright Form in the Submission section and complete the process.</li>
-          </li>              
-        </ol>     
-        <h3><strong>Step 4:</strong> Step to Upload Camera-Ready Paper & Copyright Form</h3>
-        <ol>
-            <li>Login to your CMT account.</li>
-            <li>Select the Conference (MISSF2027).</li>
-            <li>Go to Author Console.</li>
-            <li>Go to Submission, then click on Edit Camera-Ready Paper.</li>
-            <li>Upload the Camera-Ready Paper (in Word format as well as pdf file converted using pdf express).</li>
-            <li>Name the Word file as: paperid_MISSF2027 (Example: 0023_MISSF2027, 0100_MISSF2027 and 1000_MISSF2027)</li>
-            <li>Upload the Copyright Form downloaded from Step 3 in the Submission section.</li>
-          </li>              
-        </ol>     
-        
+                Therefore, follow the below steps to complete the copyright transfer.
+            </p>
+            <ol>
+                <li>Login to your CMT account.</li>
+                <li>Select the Conference (MISSF2027).</li>
+                <li>Go to Author Console.</li>
+                <li>Go to Submission, then click on Submit IEEE Copyright Form option on the author console.</li>
+                <li>Click on the Copyright Form Link provided on the CMT screen (Click here to redirect to the IEEE Copyright Web Site).</li>
+                <li>Fill out all required details and ensure that all authors’ names are added.</li>
+                <li>The names must be in the same sequence as submitted originally.</li>
+                <li>After completing the form, download the signed copyright form.</li>
+                <li>Upload the Copyright Form in the Submission section and complete the process.</li>
+            </ol>
+
+            <h3><strong>Step 4:</strong> Step to Upload Camera-Ready Paper &amp; Copyright Form</h3>
+            <ol>
+                <li>Login to your CMT account.</li>
+                <li>Select the Conference (MISSF2027).</li>
+                <li>Go to Author Console.</li>
+                <li>Go to Submission, then click on Edit Camera-Ready Paper.</li>
+                <li>Upload the Camera-Ready Paper (in Word format as well as pdf file converted using pdf express).</li>
+                <li>Name the Word file as: paperid_MISSF2027 (Example: 0023_MISSF2027, 0100_MISSF2027 and 1000_MISSF2027)</li>
+                <li>Upload the Copyright Form downloaded from Step 3 in the Submission section.</li>
+            </ol>
+
+            <!-- REGISTRATION FORM WITH SINGLE MATCHING RAZORPAY BUTTON -->
+            <div class="payment-form-card" id="registrationPaymentCard">
+                <div class="payment-form-header">
+                    <h4>MISSF 2027 Registration &amp; Payment</h4>
+                    <p>All fields marked with <span class="req">*</span> are mandatory. After submitting, only your matching Razorpay payment button will be shown.</p>
+                </div>
+
+                <form id="registrationForm" class="form-panel" novalidate>
+                    <div id="formError" class="form-alert form-hidden"></div>
+
+                    <div class="form-field">
+                        <label for="paperId">Paper ID (4 digits) <span class="form-req">*</span></label>
+                        <input
+                            type="text"
+                            id="paperId"
+                            name="paperId"
+                            inputmode="numeric"
+                            pattern="^\d{4}$"
+                            maxlength="4"
+                            placeholder="e.g., 1042"
+                            required
+                        />
+                        <div class="form-hint">Enter exactly 4 numeric digits.</div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="authorName">Author Name <span class="form-req">*</span></label>
+                        <input type="text" id="authorName" name="authorName" placeholder="Full name" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label for="authorEmail">Author Email <span class="form-req">*</span></label>
+                        <input type="email" id="authorEmail" name="authorEmail" placeholder="name@example.com" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label for="authorMobile">Author Mobile No. (with Country Code) <span class="form-req">*</span></label>
+                        <input
+                            type="tel"
+                            id="authorMobile"
+                            name="authorMobile"
+                            pattern="^\+\d{1,4}[\s-]?\d{6,14}$"
+                            placeholder="e.g., +91 9876543210"
+                            required
+                        />
+                        <div class="form-hint">Include a leading + and country code.</div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="isIeeeMember">Are you an active IEEE Member? <span class="form-req">*</span></label>
+                        <select id="isIeeeMember" name="isIeeeMember" required>
+                            <option value="">-- Select --</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field form-hidden" id="ieeeNumberField">
+                        <label for="ieeeNumber">
+                            IEEE Membership Number (Valid up to 31 December 2027) <span class="form-req">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="ieeeNumber"
+                            name="ieeeNumber"
+                            placeholder="Enter IEEE Membership Number"
+                        />
+                    </div>
+
+                    <div class="form-field">
+                        <label for="category">Registration Category <span class="form-req">*</span></label>
+                        <select id="category" name="category" required>
+                            <option value="">-- Select Category --</option>
+                            <option value="Student">Student (Author / Participant)</option>
+                            <option value="Academician">Academician (Author / Participant)</option>
+                            <option value="Industry">Industry Person (Author / Participant)</option>
+                            <option value="International">International (Author / Participant)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="earlyBird">Have you received the early bird email? <span class="form-req">*</span></label>
+                        <select id="earlyBird" name="earlyBird" required>
+                            <option value="">-- Select --</option>
+                            <option value="Yes">Yes (Early Bird Rate)</option>
+                            <option value="No">No (Regular Rate)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-navy">Proceed to Payment</button>
+                    </div>
+
+                    <!-- Single Matching Razorpay Payment Output -->
+                    <div id="paymentOutputSection" class="razorpay-box form-hidden" aria-live="polite">
+                        <div class="summary-box">
+                            <div class="summary-row"><span>Paper ID</span><strong id="sumPaperId">-</strong></div>
+                            <div class="summary-row"><span>Author Name</span><strong id="sumName">-</strong></div>
+                            <div class="summary-row"><span>Category</span><strong id="sumCategory">-</strong></div>
+                            <div class="summary-row"><span>Rate Tier</span><strong id="sumTier">-</strong></div>
+                            <div class="summary-row"><span>Applicable Fee</span><strong id="sumFee">-</strong></div>
+                        </div>
+
+                        <div id="razorpayButtonContainer"></div>
+                    </div>
+                </form>
+            </div>
         </div>
     </section>
-
 
     <!-- FOOTER -->
     <footer>
         <p>&copy; 2027 MISSF Conference | Organized by SVKM’s Institute of Technology, Dhule</p>
     </footer>
 
-
-    <!-- MOBILE MENU JAVASCRIPT -->
+    <!-- MOBILE MENU & FORM JAVASCRIPT -->
     <script>
-
         const menuToggle = document.getElementById("menuToggle");
         const mainNav = document.getElementById("mainNav");
 
         menuToggle.addEventListener("click", function () {
-
             mainNav.classList.toggle("active");
-
             const isOpen = mainNav.classList.contains("active");
-
             menuToggle.setAttribute("aria-expanded", isOpen);
-
             menuToggle.textContent = isOpen ? "✕" : "☰";
-
         });
 
+        // Synced with the Step 1 fee table above
+        const FEE_TABLE = {
+            Student:       { early: { ieee: 7500, nonIeee: 8500 }, regular: { ieee: 9000,  nonIeee: 10000 }, currency: "INR" },
+            Academician:   { early: { ieee: 8000, nonIeee: 9000 }, regular: { ieee: 9500,  nonIeee: 10500 }, currency: "INR" },
+            Industry:      { early: { ieee: 8500, nonIeee: 9500 }, regular: { ieee: 10000, nonIeee: 11000 }, currency: "INR" },
+            International: { early: { ieee: 150,  nonIeee: 200  }, regular: { ieee: 160,   nonIeee: 210   }, currency: "USD" }
+        };
+
+        const RAZORPAY_BUTTONS = {
+            ieee:    { tag: "INR • DOMESTIC",      title: "For IEEE Members",     buttonId: "pl_U2ktYexFMqI3Oa" },
+            nonIeee: { tag: "INR • DOMESTIC",      title: "For NON-IEEE Members", buttonId: "pl_U2lciUxBhWyrG4" },
+            foreign: { tag: "USD • INTERNATIONAL", title: "For Foreign Authors",  buttonId: "pl_U2m1GLRDqXidR1" }
+        };
+
+        const form = document.getElementById("registrationForm");
+        const formError = document.getElementById("formError");
+        const isIeeeMember = document.getElementById("isIeeeMember");
+        const ieeeNumberField = document.getElementById("ieeeNumberField");
+        const ieeeNumber = document.getElementById("ieeeNumber");
+        const paymentOutputSection = document.getElementById("paymentOutputSection");
+        const razorpayButtonContainer = document.getElementById("razorpayButtonContainer");
+
+        isIeeeMember.addEventListener("change", () => {
+            const active = isIeeeMember.value === "Yes";
+            ieeeNumberField.classList.toggle("form-hidden", !active);
+            ieeeNumber.required = active;
+            if (!active) ieeeNumber.value = "";
+        });
+
+        function showSingleRazorpayButton(optionKey) {
+            const opt = RAZORPAY_BUTTONS[optionKey];
+            razorpayButtonContainer.innerHTML = "";
+
+            const card = document.createElement("div");
+            card.className = "single-payment-card";
+
+            const badge = document.createElement("span");
+            badge.className = "payment-badge";
+            badge.textContent = opt.tag;
+            card.appendChild(badge);
+
+            const heading = document.createElement("h5");
+            heading.textContent = opt.title;
+            card.appendChild(heading);
+
+            const rzpForm = document.createElement("form");
+            const script = document.createElement("script");
+            script.src = "https://checkout.razorpay.com/v1/payment-button.js";
+            script.setAttribute("data-payment_button_id", opt.buttonId);
+            script.async = true;
+            rzpForm.appendChild(script);
+            card.appendChild(rzpForm);
+
+            razorpayButtonContainer.appendChild(card);
+        }
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const paperId = document.getElementById("paperId").value.trim();
+            const authorName = document.getElementById("authorName").value.trim();
+            const authorMobile = document.getElementById("authorMobile").value.trim();
+            const ieeeStatus = isIeeeMember.value;
+            const ieeeId = ieeeNumber.value.trim();
+            const category = document.getElementById("category").value;
+            const earlyBird = document.getElementById("earlyBird").value;
+
+            let error = "";
+            if (!/^\d{4}$/.test(paperId)) error = "Paper ID must be exactly 4 digits.";
+            else if (!authorName) error = "Author Name is required.";
+            else if (!document.getElementById("authorEmail").checkValidity()) error = "Please enter a valid Author Email address.";
+            else if (!/^\+\d{1,4}[\s-]?\d{6,14}$/.test(authorMobile)) error = "Author Mobile No. must include a country code (e.g., +91 9876543210).";
+            else if (!ieeeStatus) error = "Please select whether you are an active IEEE Member.";
+            else if (ieeeStatus === "Yes" && !ieeeId) error = "IEEE Membership Number is required for active IEEE members.";
+            else if (!category) error = "Please select a Registration Category.";
+            else if (!earlyBird) error = "Please indicate whether you received the early bird email.";
+
+            if (error) {
+                formError.textContent = error;
+                formError.classList.remove("form-hidden");
+                paymentOutputSection.classList.add("form-hidden");
+                return;
+            }
+
+            formError.classList.add("form-hidden");
+
+            const rate = FEE_TABLE[category];
+            const tierKey = earlyBird === "Yes" ? "early" : "regular";
+            const memberKey = ieeeStatus === "Yes" ? "ieee" : "nonIeee";
+            const amount = rate[tierKey][memberKey];
+
+            const optionKey = category === "International"
+                ? "foreign"
+                : (ieeeStatus === "Yes" ? "ieee" : "nonIeee");
+
+            document.getElementById("sumPaperId").textContent = paperId;
+            document.getElementById("sumName").textContent = authorName;
+            document.getElementById("sumCategory").textContent = category;
+            document.getElementById("sumTier").textContent = earlyBird === "Yes" ? "Early Bird" : "Regular";
+            document.getElementById("sumFee").textContent = rate.currency === "USD"
+                ? `$ ${amount.toLocaleString("en-US")}`
+                : `₹ ${amount.toLocaleString("en-IN")}`;
+
+            showSingleRazorpayButton(optionKey);
+            paymentOutputSection.classList.remove("form-hidden");
+            paymentOutputSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
     </script>
 
 </body>
 </html>
-
-            
-<!-- Payment Details Section -->
-<!-- Payment Account Details
-<div class="payment-details">
-    <h3>Payment Account Details</h3>
-
-    <table class="payment-table">
-        <tr>
-            <th>A/c Holder Name</th>
-            <td>Vishal Moyal</td>
-        </tr>
-        <tr>
-            <th>Bank Name</th>
-            <td>Bank of Baroda</td>
-        </tr>
-        <tr>
-            <th>Account Number</th>
-            <td>70990100030967</td>
-        </tr>
-        <tr>
-            <th>Branch</th>
-            <td>Khol Galli, Dhule</td>
-        </tr>
-        <tr>
-            <th>IFSC Code</th>
-            <td>BARB0DBDHLE</td>
-        </tr>
-        <tr>
-            <th>UPI ID</th>
-            <td>vishalmoyal@ibl</td>
-        </tr>
-    </table>
-
-    <p class="ifsc-note">
-        <strong>Important:</strong> Kindly note that the <strong>5<sup>th</sup> character of the IFSC code is Zero (0)</strong>.
-    </p> 
-
-    QR Code Section -->
-    <!-- <div class="qr-section">
-        <h4>Scan QR Code for Payment</h4>
-        <img src="static/Images/payment QR.png" alt="QR Code Payment">
-    </div>
-
-    </div>
-
-    <p class="payment-confirmation">
-        <strong>After successful payment:</strong> You will receive a confirmation link on your
-        <strong>registered email ID</strong>. Kindly fill the form mentioned in the email
-        for payment confirmation and completion of registration.
-    </p>
-</div> -->
-
-
-
- 
