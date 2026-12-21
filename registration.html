@@ -269,6 +269,7 @@
             color: #333;
             background-color: #fff;
             font-family: Arial, sans-serif;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .form-field input:focus,
@@ -276,6 +277,45 @@
             outline: none;
             border-color: #0047AB;
             box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.15);
+        }
+
+        .form-field input.is-invalid,
+        .form-field select.is-invalid {
+            border-color: #b30000;
+            background-color: #fff8f8;
+        }
+
+        .form-field input.is-invalid:focus,
+        .form-field select.is-invalid:focus {
+            box-shadow: 0 0 0 3px rgba(179, 0, 0, 0.15);
+        }
+
+        .field-error {
+            color: #b30000;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .field-warning {
+            color: #8a5300;
+            background-color: #fff8e6;
+            border-left: 3px solid #e09b00;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .suggestion-link {
+            background: none;
+            border: none;
+            padding: 0;
+            color: #0047AB;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 14px;
         }
 
         .form-hint {
@@ -297,6 +337,12 @@
             font-size: 15px;
             font-weight: bold;
             margin-bottom: 18px;
+        }
+
+        .form-alert ul {
+            margin: 6px 0 0;
+            padding-left: 20px;
+            font-weight: normal;
         }
 
         .form-actions {
@@ -322,12 +368,48 @@
             background-color: #0047AB;
         }
 
+        .btn-redirect {
+            display: inline-block;
+            background-color: #0047AB;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 13px 28px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.25s ease;
+        }
+
+        .btn-redirect:hover {
+            background-color: #002855;
+        }
+
+        .payment-disclaimer {
+            margin-top: 14px;
+            padding: 10px 14px;
+            background-color: #fff8e6;
+            border-left: 4px solid #e09b00;
+            border-radius: 6px;
+            color: #5c3a00;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .payment-disclaimer a {
+            color: #0047AB;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
         .summary-box {
             background-color: #f2f7fc;
             border: 1px solid #c4d8ee;
             border-radius: 8px;
             padding: 16px 20px;
             margin-bottom: 16px;
+            text-align: left;
         }
 
         .summary-row {
@@ -381,10 +463,10 @@
             letter-spacing: 0.4px;
         }
 
-        .single-payment-card {
-            max-width: 340px;
+        .redirect-card {
+            max-width: 520px;
             margin: 14px auto 0;
-            padding: 20px 18px;
+            padding: 22px 18px;
             border-radius: 8px;
             background: #f2f7fc;
             border: 2px solid #0047AB;
@@ -392,14 +474,10 @@
             box-shadow: 0 4px 10px rgba(0, 71, 171, 0.12);
         }
 
-        .single-payment-card h5 {
-            margin: 6px 0 14px;
+        .redirect-card h5 {
+            margin: 6px 0 16px;
             color: #002855;
             font-size: 18px;
-        }
-
-        .single-payment-card form {
-            margin: 0;
         }
 
         /* Footer */
@@ -412,10 +490,7 @@
             font-size: 0.9rem;
         }
 
-        /* =================================
-           MOBILE RESPONSIVE DESIGN
-        ================================= */
-
+        /* MOBILE RESPONSIVE DESIGN */
         @media (max-width: 768px) {
             header {
                 flex-wrap: nowrap;
@@ -502,7 +577,8 @@
                 text-align: left;
             }
 
-            .form-actions button {
+            .form-actions button,
+            .btn-redirect {
                 width: 100%;
             }
 
@@ -540,7 +616,6 @@
             <img src="static/Images/ieee-logo.png" alt="IEEE Logo">
         </a>
 
-        <!-- Mobile Hamburger Button -->
         <button class="menu-toggle"
                 id="menuToggle"
                 aria-label="Toggle navigation"
@@ -548,11 +623,9 @@
             ☰
         </button>
 
-        <!-- Navigation -->
         <nav id="mainNav">
             <a href="index.html">Home</a>
             <a href="committee.html">Committee</a>
-            <!-- <a href="session-chair.html">Session Chairs</a> -->
             <a href="key-dates.html">Key Dates</a>
             <a href="call-for-papers.html">Call for Papers</a>
             <a href="registration.html">Registration</a>
@@ -562,7 +635,6 @@
             <a href="contact.html">Contact Us</a>
         </nav>
 
-        <!-- Institution Logos -->
         <div class="header-logos">
             <a href="https://www.svkmnmimsgu.ac.in/" target="_blank">
                 <img src="static/Images/SNGU.png" alt="SNGU Logo">
@@ -580,11 +652,9 @@
         <p>26<sup>th</sup> - 27<sup>th</sup> February 2027 |
         SVKM NMIMS Global University (Formerly SVKM’s Institute of Technology), Dhule, Maharashtra, India.</p>
 
-        <!-- REGISTRATION DETAILS -->
         <div class="registration-details">
             <h3><strong>Step 1:</strong> Registration Fee Structure and Payment Link</h3>
 
-            <!-- REGISTRATION FEE STRUCTURE -->
             <div class="table-wrapper">
                 <table>
                     <tr>
@@ -688,15 +758,15 @@
                 <li>Upload the Copyright Form downloaded from Step 3 in the Submission section.</li>
             </ol>
 
-            <!-- REGISTRATION FORM WITH SINGLE MATCHING RAZORPAY BUTTON -->
+            <!-- REGISTRATION FORM WITH 16-OPTION RAZORPAY LINK ROUTING -->
             <div class="payment-form-card" id="registrationPaymentCard">
                 <div class="payment-form-header">
                     <h4>MISSF 2027 Registration &amp; Payment</h4>
-                    <p>All fields marked with <span class="req">*</span> are mandatory. After submitting, only your matching Razorpay payment button will be shown.</p>
+                    <p>All fields marked with <span class="req">*</span> are mandatory. Submitting unlocks your Razorpay payment button.</p>
                 </div>
 
                 <form id="registrationForm" class="form-panel" novalidate>
-                    <div id="formError" class="form-alert form-hidden"></div>
+                    <div id="formError" class="form-alert form-hidden" role="alert" aria-live="assertive"></div>
 
                     <div class="form-field">
                         <label for="paperId">Paper ID (4 digits) <span class="form-req">*</span></label>
@@ -708,19 +778,40 @@
                             pattern="^\d{4}$"
                             maxlength="4"
                             placeholder="e.g., 1042"
+                            autocomplete="off"
                             required
                         />
-                        <div class="form-hint">Enter exactly 4 numeric digits.</div>
+                        <div class="form-hint">Enter exactly 4 numeric digits (0001–9999).</div>
+                        <div class="field-error form-hidden" id="paperIdError"></div>
                     </div>
 
                     <div class="form-field">
                         <label for="authorName">Author Name <span class="form-req">*</span></label>
-                        <input type="text" id="authorName" name="authorName" placeholder="Full name" required />
+                        <input
+                            type="text"
+                            id="authorName"
+                            name="authorName"
+                            placeholder="Full name (e.g., Dr. Priya Sharma)"
+                            autocomplete="name"
+                            required
+                        />
+                        <div class="form-hint">Use letters, spaces, periods, hyphens, or apostrophes only.</div>
+                        <div class="field-error form-hidden" id="authorNameError"></div>
                     </div>
 
                     <div class="form-field">
                         <label for="authorEmail">Author Email <span class="form-req">*</span></label>
-                        <input type="email" id="authorEmail" name="authorEmail" placeholder="name@example.com" required />
+                        <input
+                            type="email"
+                            id="authorEmail"
+                            name="authorEmail"
+                            placeholder="name@example.com"
+                            autocomplete="email"
+                            required
+                        />
+                        <div class="form-hint">Enter a valid personal or institutional email address.</div>
+                        <div class="field-error form-hidden" id="authorEmailError"></div>
+                        <div class="field-warning form-hidden" id="authorEmailWarning"></div>
                     </div>
 
                     <div class="form-field">
@@ -731,9 +822,12 @@
                             name="authorMobile"
                             pattern="^\+\d{1,4}[\s-]?\d{6,14}$"
                             placeholder="e.g., +91 9876543210"
+                            autocomplete="tel"
                             required
                         />
-                        <div class="form-hint">Include a leading + and country code.</div>
+                        <div class="form-hint">Include a leading + and country code (7–15 digits total).</div>
+                        <div class="field-error form-hidden" id="authorMobileError"></div>
+                        <div class="field-warning form-hidden" id="authorMobileWarning"></div>
                     </div>
 
                     <div class="form-field">
@@ -743,6 +837,7 @@
                             <option value="Yes">Yes</option>
                             <option value="No">No</option>
                         </select>
+                        <div class="field-error form-hidden" id="isIeeeMemberError"></div>
                     </div>
 
                     <div class="form-field form-hidden" id="ieeeNumberField">
@@ -753,8 +848,12 @@
                             type="text"
                             id="ieeeNumber"
                             name="ieeeNumber"
-                            placeholder="Enter IEEE Membership Number"
+                            inputmode="numeric"
+                            maxlength="12"
+                            placeholder="e.g., 98765432"
                         />
+                        <div class="form-hint">Enter 6–12 digits (or alphanumeric ID without spaces).</div>
+                        <div class="field-error form-hidden" id="ieeeNumberError"></div>
                     </div>
 
                     <div class="form-field">
@@ -766,6 +865,7 @@
                             <option value="Industry">Industry Person (Author / Participant)</option>
                             <option value="International">International (Author / Participant)</option>
                         </select>
+                        <div class="field-error form-hidden" id="categoryError"></div>
                     </div>
 
                     <div class="form-field">
@@ -775,23 +875,29 @@
                             <option value="Yes">Yes (Early Bird Rate)</option>
                             <option value="No">No (Regular Rate)</option>
                         </select>
+                        <div class="field-error form-hidden" id="earlyBirdError"></div>
                     </div>
 
                     <div class="form-actions">
                         <button type="submit" class="btn-navy">Proceed to Payment</button>
                     </div>
 
-                    <!-- Single Matching Razorpay Payment Output -->
+                    <p class="payment-disclaimer">
+                        <strong>Important:</strong> If the payable amount shown is different, please <a href="contact.html">contact us</a> before making the payment. If an incorrect payment is made, your registration will not be accepted.
+                    </p>
+
+                    <!-- Summary & Razorpay Payment Button Card -->
                     <div id="paymentOutputSection" class="razorpay-box form-hidden" aria-live="polite">
                         <div class="summary-box">
                             <div class="summary-row"><span>Paper ID</span><strong id="sumPaperId">-</strong></div>
                             <div class="summary-row"><span>Author Name</span><strong id="sumName">-</strong></div>
+                            <div class="summary-row"><span>Author Email</span><strong id="sumEmail">-</strong></div>
                             <div class="summary-row"><span>Category</span><strong id="sumCategory">-</strong></div>
                             <div class="summary-row"><span>Rate Tier</span><strong id="sumTier">-</strong></div>
                             <div class="summary-row"><span>Applicable Fee</span><strong id="sumFee">-</strong></div>
                         </div>
 
-                        <div id="razorpayButtonContainer"></div>
+                        <div id="razorpayRedirectContainer"></div>
                     </div>
                 </form>
             </div>
@@ -803,7 +909,7 @@
         <p>&copy; 2027 MISSF Conference | Organized by SVKM’s Institute of Technology, Dhule</p>
     </footer>
 
-    <!-- MOBILE MENU & FORM JAVASCRIPT -->
+    <!-- MOBILE MENU, 16-LINK IF/ELSE LADDER & FORM JAVASCRIPT -->
     <script>
         const menuToggle = document.getElementById("menuToggle");
         const mainNav = document.getElementById("mainNav");
@@ -815,7 +921,6 @@
             menuToggle.textContent = isOpen ? "✕" : "☰";
         });
 
-        // Synced with the Step 1 fee table above
         const FEE_TABLE = {
             Student:       { early: { ieee: 7500, nonIeee: 8500 }, regular: { ieee: 9000,  nonIeee: 10000 }, currency: "INR" },
             Academician:   { early: { ieee: 8000, nonIeee: 9000 }, regular: { ieee: 9500,  nonIeee: 10500 }, currency: "INR" },
@@ -823,102 +928,417 @@
             International: { early: { ieee: 150,  nonIeee: 200  }, regular: { ieee: 160,   nonIeee: 210   }, currency: "USD" }
         };
 
-        const RAZORPAY_BUTTONS = {
-            ieee:    { tag: "INR • DOMESTIC",      title: "For IEEE Members",     buttonId: "pl_U2ktYexFMqI3Oa" },
-            nonIeee: { tag: "INR • DOMESTIC",      title: "For NON-IEEE Members", buttonId: "pl_U2lciUxBhWyrG4" },
-            foreign: { tag: "USD • INTERNATIONAL", title: "For Foreign Authors",  buttonId: "pl_U2m1GLRDqXidR1" }
+        /**
+         * 16-option Razorpay payment link router using an explicit if / else if / else ladder.
+         */
+        function resolvePaymentPageRoute(category, isEarlyBird, isIeee) {
+            if (category === "Student" && isEarlyBird && isIeee) {
+                return { code: "OPT-01", tag: "INR • EARLY • IEEE", title: "Student Early Bird (IEEE Member)", url: "https://rzp.io/rzp/smieeb" };
+            } else if (category === "Student" && isEarlyBird && !isIeee) {
+                return { code: "OPT-02", tag: "INR • EARLY • NON-IEEE", title: "Student Early Bird (Non-IEEE Member)", url: "https://rzp.io/rzp/sbebnie" };
+            } else if (category === "Student" && !isEarlyBird && isIeee) {
+                return { code: "OPT-03", tag: "INR • REGULAR • IEEE", title: "Student Regular (IEEE Member)", url: "https://rzp.io/rzp/smrgie" };
+            } else if (category === "Student" && !isEarlyBird && !isIeee) {
+                return { code: "OPT-04", tag: "INR • REGULAR • NON-IEEE", title: "Student Regular (Non-IEEE Member)", url: "https://rzp.io/rzp/smrgnie" };
+            } else if (category === "Academician" && isEarlyBird && isIeee) {
+                return { code: "OPT-05", tag: "INR • EARLY • IEEE", title: "Academician Early Bird (IEEE Member)", url: "https://rzp.io/rzp/acebie" };
+            } else if (category === "Academician" && isEarlyBird && !isIeee) {
+                return { code: "OPT-06", tag: "INR • EARLY • NON-IEEE", title: "Academician Early Bird (Non-IEEE Member)", url: "https://rzp.io/rzp/acebnie" };
+            } else if (category === "Academician" && !isEarlyBird && isIeee) {
+                return { code: "OPT-07", tag: "INR • REGULAR • IEEE", title: "Academician Regular (IEEE Member)", url: "https://rzp.io/rzp/acrgie" };
+            } else if (category === "Academician" && !isEarlyBird && !isIeee) {
+                return { code: "OPT-08", tag: "INR • REGULAR • NON-IEEE", title: "Academician Regular (Non-IEEE Member)", url: "https://rzp.io/rzp/acrgnie" };
+            } else if (category === "Industry" && isEarlyBird && isIeee) {
+                return { code: "OPT-09", tag: "INR • EARLY • IEEE", title: "Industry Early Bird (IEEE Member)", url: "https://rzp.io/rzp/ipebie" };
+            } else if (category === "Industry" && isEarlyBird && !isIeee) {
+                return { code: "OPT-10", tag: "INR • EARLY • NON-IEEE", title: "Industry Early Bird (Non-IEEE Member)", url: "https://rzp.io/rzp/ipebnie" };
+            } else if (category === "Industry" && !isEarlyBird && isIeee) {
+                return { code: "OPT-11", tag: "INR • REGULAR • IEEE", title: "Industry Regular (IEEE Member)", url: "https://rzp.io/rzp/iprgie" };
+            } else if (category === "Industry" && !isEarlyBird && !isIeee) {
+                return { code: "OPT-12", tag: "INR • REGULAR • NON-IEEE", title: "Industry Regular (Non-IEEE Member)", url: "https://rzp.io/rzp/iprgnie" };
+            } else if (category === "International" && isEarlyBird && isIeee) {
+                return { code: "OPT-13", tag: "USD • EARLY • IEEE", title: "International Early Bird (IEEE Member)", url: "https://rzp.io/rzp/frebie" };
+            } else if (category === "International" && isEarlyBird && !isIeee) {
+                return { code: "OPT-14", tag: "USD • EARLY • NON-IEEE", title: "International Early Bird (Non-IEEE Member)", url: "https://rzp.io/rzp/frebnie" };
+            } else if (category === "International" && !isEarlyBird && isIeee) {
+                return { code: "OPT-15", tag: "USD • REGULAR • IEEE", title: "International Regular (IEEE Member)", url: "https://rzp.io/rzp/frrgie" };
+            } else {
+                return { code: "OPT-16", tag: "USD • REGULAR • NON-IEEE", title: "International Regular (Non-IEEE Member)", url: "https://rzp.io/rzp/frrgnie" };
+            }
+        }
+
+        const EMAIL_TYPO_DOMAINS = {
+            "gmial.com": "gmail.com",
+            "gamil.com": "gmail.com",
+            "gmai.com": "gmail.com",
+            "gnail.com": "gmail.com",
+            "gmail.co": "gmail.com",
+            "gmail.con": "gmail.com",
+            "yahooo.com": "yahoo.com",
+            "yaho.com": "yahoo.com",
+            "ymail.con": "ymail.com",
+            "hotmial.com": "hotmail.com",
+            "hotmai.com": "hotmail.com",
+            "outlok.com": "outlook.com",
+            "outloo.com": "outlook.com",
+            "iclod.com": "icloud.com"
         };
+
+        const DISPOSABLE_DOMAINS = new Set([
+            "mailinator.com",
+            "tempmail.com",
+            "10minutemail.com",
+            "guerrillamail.com",
+            "yopmail.com",
+            "throwaway.email"
+        ]);
 
         const form = document.getElementById("registrationForm");
         const formError = document.getElementById("formError");
+        const paperIdInput = document.getElementById("paperId");
+        const authorNameInput = document.getElementById("authorName");
+        const authorEmailInput = document.getElementById("authorEmail");
+        const authorMobileInput = document.getElementById("authorMobile");
         const isIeeeMember = document.getElementById("isIeeeMember");
         const ieeeNumberField = document.getElementById("ieeeNumberField");
-        const ieeeNumber = document.getElementById("ieeeNumber");
+        const ieeeNumberInput = document.getElementById("ieeeNumber");
+        const categoryInput = document.getElementById("category");
+        const earlyBirdInput = document.getElementById("earlyBird");
         const paymentOutputSection = document.getElementById("paymentOutputSection");
-        const razorpayButtonContainer = document.getElementById("razorpayButtonContainer");
+        const razorpayRedirectContainer = document.getElementById("razorpayRedirectContainer");
 
-        isIeeeMember.addEventListener("change", () => {
-            const active = isIeeeMember.value === "Yes";
-            ieeeNumberField.classList.toggle("form-hidden", !active);
-            ieeeNumber.required = active;
-            if (!active) ieeeNumber.value = "";
+        class ValidationException extends Error {
+            constructor(fieldId, message) {
+                super(message);
+                this.name = "ValidationException";
+                this.fieldId = fieldId;
+            }
+        }
+
+        function setFieldError(fieldId, message) {
+            const el = document.getElementById(fieldId);
+            const errEl = document.getElementById(`${fieldId}Error`);
+            if (el) el.classList.toggle("is-invalid", Boolean(message));
+            if (errEl) {
+                errEl.textContent = message || "";
+                errEl.classList.toggle("form-hidden", !message);
+            }
+        }
+
+        function setFieldWarning(fieldId, htmlOrText, suggestionEmail = "") {
+            const warnEl = document.getElementById(`${fieldId}Warning`);
+            if (!warnEl) return;
+            warnEl.innerHTML = "";
+            if (!htmlOrText) {
+                warnEl.classList.add("form-hidden");
+                return;
+            }
+            const span = document.createElement("span");
+            span.textContent = htmlOrText;
+            warnEl.appendChild(span);
+
+            if (suggestionEmail) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "suggestion-link";
+                btn.textContent = `Use ${suggestionEmail}`;
+                btn.addEventListener("click", () => {
+                    authorEmailInput.value = suggestionEmail;
+                    setFieldWarning("authorEmail", "");
+                    validateEmail(true);
+                });
+                warnEl.appendChild(document.createTextNode(" "));
+                warnEl.appendChild(btn);
+            }
+            warnEl.classList.remove("form-hidden");
+        }
+
+        function validatePaperId() {
+            const val = paperIdInput.value.trim();
+            if (!val) throw new ValidationException("paperId", "Paper ID is required.");
+            if (!/^\d{4}$/.test(val)) throw new ValidationException("paperId", "Paper ID must be exactly 4 numeric digits.");
+            if (val === "0000") throw new ValidationException("paperId", "Paper ID 0000 is not valid.");
+            setFieldError("paperId", "");
+            return val;
+        }
+
+        function validateAuthorName() {
+            const val = authorNameInput.value.trim().replace(/\s+/g, " ");
+            authorNameInput.value = val;
+            if (!val) throw new ValidationException("authorName", "Author Name is required.");
+            if (val.length < 2 || val.length > 100) {
+                throw new ValidationException("authorName", "Author Name must be between 2 and 100 characters.");
+            }
+            if (!/^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ .'-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/.test(val)) {
+                throw new ValidationException("authorName", "Author Name contains invalid characters.");
+            }
+            setFieldError("authorName", "");
+            return val;
+        }
+
+        function validateEmail(allowTypoWarning = true) {
+            const raw = authorEmailInput.value.trim().toLowerCase();
+            authorEmailInput.value = raw;
+            setFieldWarning("authorEmail", "");
+
+            if (!raw) throw new ValidationException("authorEmail", "Author Email is required.");
+            if (/\s/.test(raw)) throw new ValidationException("authorEmail", "Email address cannot contain spaces.");
+            if (raw.length > 254) throw new ValidationException("authorEmail", "Email address is too long.");
+
+            const parts = raw.split("@");
+            if (parts.length !== 2) {
+                throw new ValidationException("authorEmail", "Email must contain a single '@' symbol.");
+            }
+
+            const [local, domain] = parts;
+            if (!local || local.startsWith(".") || local.endsWith(".") || local.includes("..")) {
+                throw new ValidationException("authorEmail", "Invalid email username before '@'.");
+            }
+            if (!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) {
+                throw new ValidationException("authorEmail", "Email username contains unsupported characters.");
+            }
+
+            if (!domain || domain.startsWith(".") || domain.endsWith(".") || domain.includes("..")) {
+                throw new ValidationException("authorEmail", "Invalid email domain after '@'.");
+            }
+            if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(domain)) {
+                throw new ValidationException("authorEmail", "Please enter a valid domain (e.g., name@university.edu).");
+            }
+
+            const tld = domain.split(".").pop();
+            if (!/^[a-z]{2,24}$/.test(tld)) {
+                throw new ValidationException("authorEmail", "Email top-level domain looks invalid.");
+            }
+
+            if (DISPOSABLE_DOMAINS.has(domain)) {
+                throw new ValidationException("authorEmail", "Disposable/temporary email addresses are not allowed.");
+            }
+
+            if (allowTypoWarning && EMAIL_TYPO_DOMAINS[domain]) {
+                const suggested = `${local}@${EMAIL_TYPO_DOMAINS[domain]}`;
+                setFieldWarning("authorEmail", "Possible typo in email domain.", suggested);
+            }
+
+            setFieldError("authorEmail", "");
+            return raw;
+        }
+
+        function validateMobile() {
+            const raw = authorMobileInput.value.trim().replace(/\s+/g, " ");
+            authorMobileInput.value = raw;
+            setFieldWarning("authorMobile", "");
+
+            if (!raw) throw new ValidationException("authorMobile", "Author Mobile No. is required.");
+            if (!raw.startsWith("+")) {
+                throw new ValidationException("authorMobile", "Include a leading '+' and country code (e.g., +91 9876543210).");
+            }
+
+            const match = raw.match(/^\+(\d{1,4})[\s-]?([\d\s-]{6,18})$/);
+            if (!match) {
+                throw new ValidationException("authorMobile", "Invalid mobile format. Use e.g. +91 9876543210.");
+            }
+
+            const countryCode = match[1];
+            const subscriberDigits = match[2].replace(/\D/g, "");
+            const totalDigits = countryCode.length + subscriberDigits.length;
+
+            if (totalDigits < 7 || totalDigits > 15) {
+                throw new ValidationException("authorMobile", "Phone number must have 7 to 15 digits including country code.");
+            }
+
+            if (/^(\d)\1+$/.test(subscriberDigits)) {
+                throw new ValidationException("authorMobile", "Mobile number cannot consist of repeated digits.");
+            }
+
+            if (countryCode === "91") {
+                if (subscriberDigits.length !== 10 || !/^[6-9]\d{9}$/.test(subscriberDigits)) {
+                    throw new ValidationException("authorMobile", "Indian (+91) mobile numbers must be 10 digits starting with 6–9.");
+                }
+            }
+
+            const category = categoryInput.value;
+            if (category === "International" && countryCode === "91") {
+                setFieldWarning("authorMobile", "You selected International category with an Indian (+91) number.");
+            } else if (category && category !== "International" && countryCode !== "91") {
+                setFieldWarning("authorMobile", "Domestic categories normally use +91; verify if International applies.");
+            }
+
+            setFieldError("authorMobile", "");
+            return `+${countryCode} ${subscriberDigits}`;
+        }
+
+        function validateIeeeMembership() {
+            const status = isIeeeMember.value;
+            if (!status) throw new ValidationException("isIeeeMember", "Please select whether you are an active IEEE Member.");
+            setFieldError("isIeeeMember", "");
+
+            let ieeeId = "";
+            if (status === "Yes") {
+                ieeeId = ieeeNumberInput.value.trim().toUpperCase();
+                ieeeNumberInput.value = ieeeId;
+                if (!ieeeId) {
+                    throw new ValidationException("ieeeNumber", "IEEE Membership Number is required for active IEEE members.");
+                }
+                if (!/^[A-Z0-9-]{6,12}$/.test(ieeeId) || /^0+$/.test(ieeeId)) {
+                    throw new ValidationException("ieeeNumber", "Enter a valid IEEE Membership Number (6–12 characters).");
+                }
+                setFieldError("ieeeNumber", "");
+            } else {
+                setFieldError("ieeeNumber", "");
+            }
+            return { status, ieeeId };
+        }
+
+        function validateCategory() {
+            const val = categoryInput.value;
+            if (!val) throw new ValidationException("category", "Please select a Registration Category.");
+            if (!FEE_TABLE[val]) throw new ValidationException("category", "Selected registration category is not supported.");
+            setFieldError("category", "");
+            return val;
+        }
+
+        function validateEarlyBird() {
+            const val = earlyBirdInput.value;
+            if (!val) throw new ValidationException("earlyBird", "Please indicate whether you received the early bird email.");
+            setFieldError("earlyBird", "");
+            return val;
+        }
+
+        [
+            [paperIdInput, validatePaperId],
+            [authorNameInput, validateAuthorName],
+            [authorEmailInput, () => validateEmail(true)],
+            [authorMobileInput, validateMobile],
+            [ieeeNumberInput, validateIeeeMembership]
+        ].forEach(([input, fn]) => {
+            input.addEventListener("blur", () => {
+                try { fn(); } catch (err) {
+                    if (err instanceof ValidationException) setFieldError(err.fieldId, err.message);
+                }
+            });
+            input.addEventListener("input", () => {
+                setFieldError(input.id, "");
+                formError.classList.add("form-hidden");
+            });
         });
 
-        function showSingleRazorpayButton(optionKey) {
-            const opt = RAZORPAY_BUTTONS[optionKey];
-            razorpayButtonContainer.innerHTML = "";
+        [isIeeeMember, categoryInput, earlyBirdInput].forEach((select) => {
+            select.addEventListener("change", () => {
+                setFieldError(select.id, "");
+                formError.classList.add("form-hidden");
+                if (select === isIeeeMember) {
+                    const active = isIeeeMember.value === "Yes";
+                    ieeeNumberField.classList.toggle("form-hidden", !active);
+                    ieeeNumberInput.required = active;
+                    if (!active) {
+                        ieeeNumberInput.value = "";
+                        setFieldError("ieeeNumber", "");
+                    }
+                }
+                if (select === categoryInput && authorMobileInput.value.trim()) {
+                    try { validateMobile(); } catch (_) {}
+                }
+            });
+        });
+
+        function showPaymentPageRedirect(route) {
+            razorpayRedirectContainer.innerHTML = "";
 
             const card = document.createElement("div");
-            card.className = "single-payment-card";
+            card.className = "redirect-card";
 
             const badge = document.createElement("span");
             badge.className = "payment-badge";
-            badge.textContent = opt.tag;
+            badge.textContent = `${route.code} • ${route.tag}`;
             card.appendChild(badge);
 
             const heading = document.createElement("h5");
-            heading.textContent = opt.title;
+            heading.textContent = route.title;
             card.appendChild(heading);
 
-            const rzpForm = document.createElement("form");
-            const script = document.createElement("script");
-            script.src = "https://checkout.razorpay.com/v1/payment-button.js";
-            script.setAttribute("data-payment_button_id", opt.buttonId);
-            script.async = true;
-            rzpForm.appendChild(script);
-            card.appendChild(rzpForm);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn-redirect";
+            btn.textContent = "Pay Now with Razorpay";
+            btn.addEventListener("click", () => {
+                window.location.href = route.url;
+            });
+            card.appendChild(btn);
 
-            razorpayButtonContainer.appendChild(card);
+            razorpayRedirectContainer.appendChild(card);
         }
 
         form.addEventListener("submit", (event) => {
             event.preventDefault();
 
-            const paperId = document.getElementById("paperId").value.trim();
-            const authorName = document.getElementById("authorName").value.trim();
-            const authorMobile = document.getElementById("authorMobile").value.trim();
-            const ieeeStatus = isIeeeMember.value;
-            const ieeeId = ieeeNumber.value.trim();
-            const category = document.getElementById("category").value;
-            const earlyBird = document.getElementById("earlyBird").value;
+            const validators = [
+                validatePaperId,
+                validateAuthorName,
+                () => validateEmail(false),
+                validateMobile,
+                validateIeeeMembership,
+                validateCategory,
+                validateEarlyBird
+            ];
 
-            let error = "";
-            if (!/^\d{4}$/.test(paperId)) error = "Paper ID must be exactly 4 digits.";
-            else if (!authorName) error = "Author Name is required.";
-            else if (!document.getElementById("authorEmail").checkValidity()) error = "Please enter a valid Author Email address.";
-            else if (!/^\+\d{1,4}[\s-]?\d{6,14}$/.test(authorMobile)) error = "Author Mobile No. must include a country code (e.g., +91 9876543210).";
-            else if (!ieeeStatus) error = "Please select whether you are an active IEEE Member.";
-            else if (ieeeStatus === "Yes" && !ieeeId) error = "IEEE Membership Number is required for active IEEE members.";
-            else if (!category) error = "Please select a Registration Category.";
-            else if (!earlyBird) error = "Please indicate whether you received the early bird email.";
+            const exceptions = [];
+            const results = {};
+            const keys = ["paperId", "authorName", "authorEmail", "authorMobile", "ieee", "category", "earlyBird"];
 
-            if (error) {
-                formError.textContent = error;
+            validators.forEach((fn, idx) => {
+                try {
+                    results[keys[idx]] = fn();
+                } catch (err) {
+                    if (err instanceof ValidationException) {
+                        setFieldError(err.fieldId, err.message);
+                        exceptions.push(err);
+                    } else {
+                        exceptions.push(new ValidationException("registrationForm", "Unexpected validation error."));
+                    }
+                }
+            });
+
+            if (exceptions.length > 0) {
+                formError.innerHTML = "Please fix the following issues before proceeding:";
+                const list = document.createElement("ul");
+                exceptions.forEach((ex) => {
+                    const li = document.createElement("li");
+                    li.textContent = ex.message;
+                    list.appendChild(li);
+                });
+                formError.appendChild(list);
                 formError.classList.remove("form-hidden");
                 paymentOutputSection.classList.add("form-hidden");
+
+                const firstField = document.getElementById(exceptions[0].fieldId);
+                if (firstField && typeof firstField.focus === "function") {
+                    firstField.focus();
+                }
+                formError.scrollIntoView({ behavior: "smooth", block: "nearest" });
                 return;
             }
 
             formError.classList.add("form-hidden");
 
+            const category = results.category;
+            const isEarlyBird = results.earlyBird === "Yes";
+            const isIeee = results.ieee.status === "Yes";
             const rate = FEE_TABLE[category];
-            const tierKey = earlyBird === "Yes" ? "early" : "regular";
-            const memberKey = ieeeStatus === "Yes" ? "ieee" : "nonIeee";
-            const amount = rate[tierKey][memberKey];
+            const amount = rate[isEarlyBird ? "early" : "regular"][isIeee ? "ieee" : "nonIeee"];
 
-            const optionKey = category === "International"
-                ? "foreign"
-                : (ieeeStatus === "Yes" ? "ieee" : "nonIeee");
+            const route = resolvePaymentPageRoute(category, isEarlyBird, isIeee);
 
-            document.getElementById("sumPaperId").textContent = paperId;
-            document.getElementById("sumName").textContent = authorName;
+            document.getElementById("sumPaperId").textContent = results.paperId;
+            document.getElementById("sumName").textContent = results.authorName;
+            document.getElementById("sumEmail").textContent = results.authorEmail;
             document.getElementById("sumCategory").textContent = category;
-            document.getElementById("sumTier").textContent = earlyBird === "Yes" ? "Early Bird" : "Regular";
+            document.getElementById("sumTier").textContent = isEarlyBird ? "Early Bird" : "Regular";
             document.getElementById("sumFee").textContent = rate.currency === "USD"
                 ? `$ ${amount.toLocaleString("en-US")}`
                 : `₹ ${amount.toLocaleString("en-IN")}`;
 
-            showSingleRazorpayButton(optionKey);
+            showPaymentPageRedirect(route);
+
             paymentOutputSection.classList.remove("form-hidden");
             paymentOutputSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
