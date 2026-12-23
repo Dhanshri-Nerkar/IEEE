@@ -910,7 +910,19 @@
     </footer>
 
     <!-- MOBILE MENU, 16-LINK IF/ELSE LADDER & FORM JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
+        // SUPABASE CONNECTION
+const SUPABASE_URL = "https://qxvtxgybtpnsetddbckv.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_zSFM_Kdu4jRls37xChVHMQ_tgf22iNU";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+        
         const menuToggle = document.getElementById("menuToggle");
         const mainNav = document.getElementById("mainNav");
 
@@ -1268,81 +1280,205 @@
             razorpayRedirectContainer.appendChild(card);
         }
 
-        form.addEventListener("submit", (event) => {
-            event.preventDefault();
+        
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-            const validators = [
-                validatePaperId,
-                validateAuthorName,
-                () => validateEmail(false),
-                validateMobile,
-                validateIeeeMembership,
-                validateCategory,
-                validateEarlyBird
-            ];
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton
+        ? submitButton.textContent
+        : "";
 
-            const exceptions = [];
-            const results = {};
-            const keys = ["paperId", "authorName", "authorEmail", "authorMobile", "ieee", "category", "earlyBird"];
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Saving Registration...";
+    }
 
-            validators.forEach((fn, idx) => {
-                try {
-                    results[keys[idx]] = fn();
-                } catch (err) {
-                    if (err instanceof ValidationException) {
-                        setFieldError(err.fieldId, err.message);
-                        exceptions.push(err);
-                    } else {
-                        exceptions.push(new ValidationException("registrationForm", "Unexpected validation error."));
-                    }
+    // Hide any previously displayed payment summary
+    paymentOutputSection.classList.add("form-hidden");
+
+    try {
+        const validators = [
+            validatePaperId,
+            validateAuthorName,
+            () => validateEmail(false),
+            validateMobile,
+            validateIeeeMembership,
+            validateCategory,
+            validateEarlyBird
+        ];
+
+        const exceptions = [];
+        const results = {};
+
+        const keys = [
+            "paperId",
+            "authorName",
+            "authorEmail",
+            "authorMobile",
+            "ieee",
+            "category",
+            "earlyBird"
+        ];
+
+        validators.forEach((fn, idx) => {
+            try {
+                results[keys[idx]] = fn();
+            } catch (err) {
+                if (err instanceof ValidationException) {
+                    setFieldError(err.fieldId, err.message);
+                    exceptions.push(err);
+                } else {
+                    exceptions.push(
+                        new ValidationException(
+                            "registrationForm",
+                            "Unexpected validation error."
+                        )
+                    );
                 }
+            }
+        });
+
+        // STOP if validation fails
+        if (exceptions.length > 0) {
+            formError.innerHTML =
+                "Please fix the following issues before proceeding:";
+
+            const list = document.createElement("ul");
+
+            exceptions.forEach((ex) => {
+                const li = document.createElement("li");
+                li.textContent = ex.message;
+                list.appendChild(li);
             });
 
-            if (exceptions.length > 0) {
-                formError.innerHTML = "Please fix the following issues before proceeding:";
-                const list = document.createElement("ul");
-                exceptions.forEach((ex) => {
-                    const li = document.createElement("li");
-                    li.textContent = ex.message;
-                    list.appendChild(li);
-                });
-                formError.appendChild(list);
-                formError.classList.remove("form-hidden");
-                paymentOutputSection.classList.add("form-hidden");
+            formError.appendChild(list);
+            formError.classList.remove("form-hidden");
 
-                const firstField = document.getElementById(exceptions[0].fieldId);
-                if (firstField && typeof firstField.focus === "function") {
-                    firstField.focus();
-                }
-                formError.scrollIntoView({ behavior: "smooth", block: "nearest" });
-                return;
+            const firstField = document.getElementById(
+                exceptions[0].fieldId
+            );
+
+            if (firstField && typeof firstField.focus === "function") {
+                firstField.focus();
             }
 
-            formError.classList.add("form-hidden");
+            formError.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
 
-            const category = results.category;
-            const isEarlyBird = results.earlyBird === "Yes";
-            const isIeee = results.ieee.status === "Yes";
-            const rate = FEE_TABLE[category];
-            const amount = rate[isEarlyBird ? "early" : "regular"][isIeee ? "ieee" : "nonIeee"];
+            return;
+        }
 
-            const route = resolvePaymentPageRoute(category, isEarlyBird, isIeee);
+        formError.classList.add("form-hidden");
 
-            document.getElementById("sumPaperId").textContent = results.paperId;
-            document.getElementById("sumName").textContent = results.authorName;
-            document.getElementById("sumEmail").textContent = results.authorEmail;
-            document.getElementById("sumCategory").textContent = category;
-            document.getElementById("sumTier").textContent = isEarlyBird ? "Early Bird" : "Regular";
-            document.getElementById("sumFee").textContent = rate.currency === "USD"
+        // EXISTING FEE CALCULATION
+        const category = results.category;
+        const isEarlyBird = results.earlyBird === "Yes";
+        const isIeee = results.ieee.status === "Yes";
+
+        const rate = FEE_TABLE[category];
+
+        const amount = rate[
+            isEarlyBird ? "early" : "regular"
+        ][
+            isIeee ? "ieee" : "nonIeee"
+        ];
+
+        // EXISTING RAZORPAY ROUTE
+        const route = resolvePaymentPageRoute(
+            category,
+            isEarlyBird,
+            isIeee
+        );
+
+        // PREPARE DATA FOR SUPABASE
+        const registrationData = {
+            paper_id: results.paperId,
+            author_name: results.authorName,
+            author_email: results.authorEmail,
+            author_mobile: results.authorMobile,
+
+            is_ieee_member: isIeee,
+
+            ieee_number: isIeee
+                ? (document.getElementById("ieeeNumber")?.value.trim() || null)
+                : null,
+
+            category: category,
+            early_bird: isEarlyBird
+        };
+
+        // SAVE REGISTRATION TO SUPABASE
+        const { error } = await supabaseClient
+            .from("missf_registrations")
+            .insert([registrationData]);
+
+        if (error) {
+            throw error;
+        }
+
+        console.log("Registration successfully saved to Supabase.");
+
+        // DISPLAY EXISTING REGISTRATION SUMMARY
+        document.getElementById("sumPaperId").textContent =
+            results.paperId;
+
+        document.getElementById("sumName").textContent =
+            results.authorName;
+
+        document.getElementById("sumEmail").textContent =
+            results.authorEmail;
+
+        document.getElementById("sumCategory").textContent =
+            category;
+
+        document.getElementById("sumTier").textContent =
+            isEarlyBird ? "Early Bird" : "Regular";
+
+        document.getElementById("sumFee").textContent =
+            rate.currency === "USD"
                 ? `$ ${amount.toLocaleString("en-US")}`
                 : `₹ ${amount.toLocaleString("en-IN")}`;
 
-            showPaymentPageRedirect(route);
+        // EXISTING RAZORPAY PAYMENT REDIRECT
+        showPaymentPageRedirect(route);
 
-            paymentOutputSection.classList.remove("form-hidden");
-            paymentOutputSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        paymentOutputSection.classList.remove("form-hidden");
+
+        paymentOutputSection.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
         });
-    </script>
+
+    } catch (error) {
+
+        console.error("Registration submission error:", error);
+
+        formError.textContent =
+            "Unable to save your registration. Please check your internet connection and try again.";
+
+        formError.classList.remove("form-hidden");
+
+        paymentOutputSection.classList.add("form-hidden");
+
+        formError.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+
+    } finally {
+
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
+        }
+
+    }
+});
+</script>
 
 </body>
 </html>
+
