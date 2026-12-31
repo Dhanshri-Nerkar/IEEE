@@ -762,7 +762,7 @@
             <div class="payment-form-card" id="registrationPaymentCard">
                 <div class="payment-form-header">
                     <h4>MISSF 2027 Registration &amp; Payment</h4>
-                    <p>All fields marked with <span class="req">*</span> are mandatory. Submitting unlocks your Razorpay payment button.</p>
+                    <p>All fields marked with <span class="req">*</span> are mandatory. Submitting displays the matching payment QR code or international payment instructions.</p>
                 </div>
 
                 <form id="registrationForm" class="form-panel" novalidate>
@@ -886,7 +886,7 @@
                         <strong>Important:</strong> If the payable amount shown is different, please <a href="contact.html">contact us</a> before making the payment. If an incorrect payment is made, your registration will not be accepted.
                     </p>
 
-                    <!-- Summary & Razorpay Payment Button Card -->
+                    <!-- Registration Summary & Payment Details Card -->
                     <div id="paymentOutputSection" class="razorpay-box form-hidden" aria-live="polite">
                         <div class="summary-box">
                             <div class="summary-row"><span>Paper ID</span><strong id="sumPaperId">-</strong></div>
@@ -940,42 +940,102 @@ const supabaseClient = window.supabase.createClient(
             International: { early: { ieee: 150,  nonIeee: 200  }, regular: { ieee: 160,   nonIeee: 210   }, currency: "USD" }
         };
 
-        /**
-         * 16-option Razorpay payment link router using an explicit if / else if / else ladder.
-         */
-        function resolvePaymentPageRoute(category, isEarlyBird, isIeee) {
-            if (category === "Student" && isEarlyBird && isIeee) {
-                return { code: "OPT-01", tag: "INR • EARLY • IEEE", title: "Student Early Bird (IEEE Member)", url: "https://rzp.io/rzp/smieeb" };
-            } else if (category === "Student" && isEarlyBird && !isIeee) {
-                return { code: "OPT-02", tag: "INR • EARLY • NON-IEEE", title: "Student Early Bird (Non-IEEE Member)", url: "https://rzp.io/rzp/sbebnie" };
-            } else if (category === "Student" && !isEarlyBird && isIeee) {
-                return { code: "OPT-03", tag: "INR • REGULAR • IEEE", title: "Student Regular (IEEE Member)", url: "https://rzp.io/rzp/smrgie" };
-            } else if (category === "Student" && !isEarlyBird && !isIeee) {
-                return { code: "OPT-04", tag: "INR • REGULAR • NON-IEEE", title: "Student Regular (Non-IEEE Member)", url: "https://rzp.io/rzp/smrgnie" };
-            } else if (category === "Academician" && isEarlyBird && isIeee) {
-                return { code: "OPT-05", tag: "INR • EARLY • IEEE", title: "Academician Early Bird (IEEE Member)", url: "https://rzp.io/rzp/acebie" };
-            } else if (category === "Academician" && isEarlyBird && !isIeee) {
-                return { code: "OPT-06", tag: "INR • EARLY • NON-IEEE", title: "Academician Early Bird (Non-IEEE Member)", url: "https://rzp.io/rzp/acebnie" };
-            } else if (category === "Academician" && !isEarlyBird && isIeee) {
-                return { code: "OPT-07", tag: "INR • REGULAR • IEEE", title: "Academician Regular (IEEE Member)", url: "https://rzp.io/rzp/acrgie" };
-            } else if (category === "Academician" && !isEarlyBird && !isIeee) {
-                return { code: "OPT-08", tag: "INR • REGULAR • NON-IEEE", title: "Academician Regular (Non-IEEE Member)", url: "https://rzp.io/rzp/acrgnie" };
-            } else if (category === "Industry" && isEarlyBird && isIeee) {
-                return { code: "OPT-09", tag: "INR • EARLY • IEEE", title: "Industry Early Bird (IEEE Member)", url: "https://rzp.io/rzp/ipebie" };
-            } else if (category === "Industry" && isEarlyBird && !isIeee) {
-                return { code: "OPT-10", tag: "INR • EARLY • NON-IEEE", title: "Industry Early Bird (Non-IEEE Member)", url: "https://rzp.io/rzp/ipebnie" };
-            } else if (category === "Industry" && !isEarlyBird && isIeee) {
-                return { code: "OPT-11", tag: "INR • REGULAR • IEEE", title: "Industry Regular (IEEE Member)", url: "https://rzp.io/rzp/iprgie" };
-            } else if (category === "Industry" && !isEarlyBird && !isIeee) {
-                return { code: "OPT-12", tag: "INR • REGULAR • NON-IEEE", title: "Industry Regular (Non-IEEE Member)", url: "https://rzp.io/rzp/iprgnie" };
-            } else if (category === "International" && isEarlyBird && isIeee) {
-                return { code: "OPT-13", tag: "USD • EARLY • IEEE", title: "International Early Bird (IEEE Member)", url: "https://rzp.io/rzp/frebie" };
-            } else if (category === "International" && isEarlyBird && !isIeee) {
-                return { code: "OPT-14", tag: "USD • EARLY • NON-IEEE", title: "International Early Bird (Non-IEEE Member)", url: "https://rzp.io/rzp/frebnie" };
-            } else if (category === "International" && !isEarlyBird && isIeee) {
-                return { code: "OPT-15", tag: "USD • REGULAR • IEEE", title: "International Regular (IEEE Member)", url: "https://rzp.io/rzp/frrgie" };
-            } else {
-                return { code: "OPT-16", tag: "USD • REGULAR • NON-IEEE", title: "International Regular (Non-IEEE Member)", url: "https://rzp.io/rzp/frrgnie" };
+        // PAYMENT DISPLAY DETAILS: 12 QR images for Indian categories + 4 text entries for International.
+        // Paste each QR image URL inside the matching image: "" value below.
+        const PAYMENT_DETAILS = {
+            Student: {
+                earlyIeee: {
+                    title: "Student Early Bird (IEEE Member)", tag: "INR • EARLY • IEEE",
+                    image: "student_ug_pg_phd_early_bird_ieee_member_INR_7500.png"
+                },
+                earlyNon: {
+                    title: "Student Early Bird (Non-IEEE Member)", tag: "INR • EARLY • NON-IEEE",
+                    image: "student_ug_pg_phd_early_bird_non_ieee_member_INR_8500.png"
+                },
+                regularIeee: {
+                    title: "Student Regular (IEEE Member)", tag: "INR • REGULAR • IEEE",
+                    image: "student_ug_pg_phd_regular_ieee_member_INR_9000.png"
+                },
+                regularNon: {
+                    title: "Student Regular (Non-IEEE Member)", tag: "INR • REGULAR • NON-IEEE",
+                    image: "student_ug_pg_phd_regular_non_ieee_member_INR_10000.png"
+                }
+            },
+            Academician: {
+                earlyIeee: {
+                    title: "Academician Early Bird (IEEE Member)", tag: "INR • EARLY • IEEE",
+                    image: "academicians_early_bird_ieee_member_INR_8000.png"
+                },
+                earlyNon: {
+                    title: "Academician Early Bird (Non-IEEE Member)", tag: "INR • EARLY • NON-IEEE",
+                    image: "academicians_early_bird_non_ieee_member_INR_9000.png"
+                },
+                regularIeee: {
+                    title: "Academician Regular (IEEE Member)", tag: "INR • REGULAR • IEEE",
+                    image: "academicians_regular_ieee_member_INR_9500.png"
+                },
+                regularNon: {
+                    title: "Academician Regular (Non-IEEE Member)", tag: "INR • REGULAR • NON-IEEE",
+                    image: "academicians_regular_non_ieee_member_INR_10500.png"
+                }
+            },
+            Industry: {
+                earlyIeee: {
+                    title: "Industry Early Bird (IEEE Member)", tag: "INR • EARLY • IEEE",
+                    image: "industry_person_early_bird_ieee_member_INR_8500.png"
+                },
+                earlyNon: {
+                    title: "Industry Early Bird (Non-IEEE Member)", tag: "INR • EARLY • NON-IEEE",
+                    image: "industry_person_early_bird_non_ieee_member_INR_9500.png"
+                },
+                regularIeee: {
+                    title: "Industry Regular (IEEE Member)", tag: "INR • REGULAR • IEEE",
+                    image: "industry_person_regular_ieee_member_INR_10000.png"
+                },
+                regularNon: {
+                    title: "Industry Regular (Non-IEEE Member)", tag: "INR • REGULAR • NON-IEEE",
+                    image: "industry_person_regular_non_ieee_member_INR_11000.png"
+                }
+            },
+            International: {
+                earlyIeee: {
+                    title: "International Early Bird (IEEE Member)", tag: "USD • EARLY • IEEE",
+                    instructions: "Payment Option Will Be Available Soon"
+                },
+                earlyNon: {
+                    title: "International Early Bird (Non-IEEE Member)", tag: "USD • EARLY • NON-IEEE",
+                    instructions: "Payment Option Will Be Available Soon"
+                },
+                regularIeee: {
+                    title: "International Regular (IEEE Member)", tag: "USD • REGULAR • IEEE",
+                    instructions: "Payment Option Will Be Available Soon"
+                },
+                regularNon: {
+                    title: "International Regular (Non-IEEE Member)", tag: "USD • REGULAR • NON-IEEE",
+                    instructions: "Payment Option Will Be Available Soon"
+                }
+            }
+        };
+        function resolvePaymentDetails(category, isEarlyBird, isIeee) {
+            const option = `${isEarlyBird ? "early" : "regular"}${isIeee ? "Ieee" : "Non"}`;
+            const details = PAYMENT_DETAILS[category]?.[option];
+            if (!details) throw new Error("Payment details are not configured for this registration option.");
+            return details;
+        }
+
+        // Early Bird registration closes at 11:59 PM IST on 31 December 2026.
+        const EARLY_BIRD_DEADLINE = new Date("2026-12-31T23:59:59+05:30");
+        function isEarlyBirdAvailable() {
+            return Date.now() <= EARLY_BIRD_DEADLINE.getTime();
+        }
+
+        function updateEarlyBirdAvailability() {
+            const earlyOption = earlyBirdInput.querySelector('option[value="Yes"]');
+            if (!isEarlyBirdAvailable()) {
+                if (earlyOption) earlyOption.disabled = true;
+                if (earlyBirdInput.value === "Yes") earlyBirdInput.value = "No";
+                const label = earlyBirdInput.closest(".form-field")?.querySelector("label");
+                if (label) label.innerHTML = 'Early Bird registration is closed. Please select Regular Rate. <span class="form-req">*</span>';
             }
         }
 
@@ -1018,6 +1078,7 @@ const supabaseClient = window.supabase.createClient(
         const earlyBirdInput = document.getElementById("earlyBird");
         const paymentOutputSection = document.getElementById("paymentOutputSection");
         const razorpayRedirectContainer = document.getElementById("razorpayRedirectContainer");
+        updateEarlyBirdAvailability();
 
         class ValidationException extends Error {
             constructor(fieldId, message) {
@@ -1210,8 +1271,14 @@ const supabaseClient = window.supabase.createClient(
         }
 
         function validateEarlyBird() {
+            updateEarlyBirdAvailability();
             const val = earlyBirdInput.value;
-            if (!val) throw new ValidationException("earlyBird", "Please indicate whether you received the early bird email.");
+            if (!val) throw new ValidationException("earlyBird", isEarlyBirdAvailable()
+                ? "Please indicate whether you received the early bird email."
+                : "The Early Bird deadline has passed. Please select Regular Rate.");
+            if (val === "Yes" && !isEarlyBirdAvailable()) {
+                throw new ValidationException("earlyBird", "The Early Bird deadline has passed. Please select Regular Rate.");
+            }
             setFieldError("earlyBird", "");
             return val;
         }
@@ -1253,7 +1320,7 @@ const supabaseClient = window.supabase.createClient(
             });
         });
 
-        function showPaymentPageRedirect(route) {
+        function showPaymentDetails(details, category) {
             razorpayRedirectContainer.innerHTML = "";
 
             const card = document.createElement("div");
@@ -1261,21 +1328,33 @@ const supabaseClient = window.supabase.createClient(
 
             const badge = document.createElement("span");
             badge.className = "payment-badge";
-            badge.textContent = `${route.code} • ${route.tag}`;
+            badge.textContent = details.tag;
             card.appendChild(badge);
 
             const heading = document.createElement("h5");
-            heading.textContent = route.title;
+            heading.textContent = details.title;
             card.appendChild(heading);
 
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "btn-redirect";
-            btn.textContent = "Pay Now with Razorpay";
-            btn.addEventListener("click", () => {
-                window.location.href = route.url;
-            });
-            card.appendChild(btn);
+            if (category === "International") {
+                const instructions = document.createElement("p");
+                instructions.className = "international-payment-instructions";
+                instructions.textContent = details.instructions;
+                card.appendChild(instructions);
+            } else if (details.image) {
+                const qrImage = document.createElement("img");
+                qrImage.src = details.image;
+                qrImage.alt = `${details.title} payment QR code`;
+                qrImage.style.maxWidth = "280px";
+                qrImage.style.width = "100%";
+                qrImage.style.height = "auto";
+                qrImage.style.display = "block";
+                qrImage.style.margin = "16px auto";
+                card.appendChild(qrImage);
+            } else {
+                const placeholder = document.createElement("p");
+                placeholder.textContent = "Payment QR code will be displayed here once its image link is added.";
+                card.appendChild(placeholder);
+            }
 
             razorpayRedirectContainer.appendChild(card);
         }
@@ -1386,8 +1465,8 @@ form.addEventListener("submit", async (event) => {
             isIeee ? "ieee" : "nonIeee"
         ];
 
-        // EXISTING RAZORPAY ROUTE
-        const route = resolvePaymentPageRoute(
+        // Select the matching QR image or international bank-transfer instructions.
+        const paymentDetails = resolvePaymentDetails(
             category,
             isEarlyBird,
             isIeee
@@ -1442,8 +1521,8 @@ form.addEventListener("submit", async (event) => {
                 ? `$ ${amount.toLocaleString("en-US")}`
                 : `₹ ${amount.toLocaleString("en-IN")}`;
 
-        // EXISTING RAZORPAY PAYMENT REDIRECT
-        showPaymentPageRedirect(route);
+        // DISPLAY THE MATCHING QR CODE OR INTERNATIONAL PAYMENT INSTRUCTIONS
+        showPaymentDetails(paymentDetails, category);
 
         paymentOutputSection.classList.remove("form-hidden");
 
@@ -1481,4 +1560,3 @@ form.addEventListener("submit", async (event) => {
 
 </body>
 </html>
-
