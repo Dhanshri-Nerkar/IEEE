@@ -1024,7 +1024,7 @@ const supabaseClient = window.supabase.createClient(
         }
 
         // Early Bird registration closes at 11:59 PM IST on 31 December 2026.
-        const EARLY_BIRD_DEADLINE = new Date("2026-12-31T23:59:59+05:30");
+        const EARLY_BIRD_DEADLINE = new Date("2027-01-05T23:59:59+05:30");
         function isEarlyBirdAvailable() {
             return Date.now() <= EARLY_BIRD_DEADLINE.getTime();
         }
